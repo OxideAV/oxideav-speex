@@ -7,8 +7,7 @@ wideband and ultra-wideband, constant / variable / average bit-rate,
 VAD and DTX, intensity stereo — for the
 [oxideav](https://github.com/OxideAV/oxideav) framework. Implemented
 from *The Speex Codec Manual*, RFC 5574, and the clean-room codebook
-material staged at
-[`docs/audio/speex/`](../../docs/audio/speex/).
+material under `docs/audio/speex/` in the separate reference checkout.
 
 ## Status
 
