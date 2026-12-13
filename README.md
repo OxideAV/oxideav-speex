@@ -817,12 +817,15 @@ header after configuring them (it records the nominal bit-rate and the
 VBR flag):
 
 ```rust
+use oxideav_speex::SpeexStreamEncoder;
+
 let mut enc = SpeexStreamEncoder::new(16_000, 8)?;
 enc.set_vbr(Some(7.5));            // variable bit-rate around quality 7.5
 // enc.set_abr(Some(18_000));      // …or an 18 kbit/s average
 enc.set_dtx(true);                 // null frames over a steady background
 enc.set_complexity(5);             // 1..=10, default 3
 let header = enc.header().write_bytes();
+let frame = vec![0i16; enc.frame_samples()]; // One silent mono frame.
 let packet = enc.encode_frame(&frame)?;
 let spent = enc.last_frame_bits(); // and enc.last_submodes()
 ```
